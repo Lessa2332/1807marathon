@@ -58,49 +58,51 @@
 
     function startQuest(id) { renderQuestion(id); }
 
-// Замініть функцію renderQuestion на цей варіант, щоб додати фінал:
-
-function renderQuestion(id) {
-    const s = state[id];
-    
-    // Перевіряємо, чи пройшли всі раунди (3 раунди по 7 питань = 21 питання)
-    if (s.r >= rounds.length) {
-        document.getElementById(`content-${id}`).innerHTML = `
-            <div style="text-align: center;">
-                <h3>🎉 Вітаємо!</h3>
-                <p>Ваша команда набрала <b>${s.s} з 21</b> балів.</p>
-                <p style="margin-top:20px; font-style: italic; color: #6c5ce7;">
-                    Ви показали, що знаєте, як бути справжніми друзями! 
-                    Пам'ятайте: головна перемога — це наша спільна дружба та повага одне до одного. 
-                    Ми — один великий дружний загін! 🤝
-                </p>
-            </div>
-        `;
+    function renderQuestion(id) {
+        const s = state[id];
         
-        // Перевірка, чи завершили обидві команди, щоб додати заклик до єднання
-        checkBothFinished();
-        return;
-    }
-    // ... решта коду renderQuestion залишається без змін ...
-}
+        if (s.r >= rounds.length) {
+            document.getElementById(`content-${id}`).innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Вітаємо!</h3>
+                    <p>Ваша команда набрала <b>${s.s} з 21</b> балів.</p>
+                    <p style="margin-top:20px; font-style: italic; color: #6c5ce7;">
+                        Ви показали, що знаєте, як бути справжніми друзями! 
+                        Пам'ятайте: головна перемога — це наша спільна дружба та повага одне до одного. 
+                        Ми — один великий дружний загін! 🤝
+                    </p>
+                </div>
+            `;
+            checkBothFinished();
+            return;
+        }
 
-function checkBothFinished() {
-    if (state[1].r >= rounds.length && state[2].r >= rounds.length) {
-        const container = document.querySelector('.container');
-        container.insertAdjacentHTML('afterend', `
-            <div style="text-align:center; margin-top:30px; padding:20px; background:#fff; border-radius:20px;">
-                <h2 style="color:#d63031;">🌟 Спільна перемога! 🌟</h2>
-                <p style="font-size: 1.2rem;">Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
-            </div>
-        `);
+        const round = rounds[s.r];
+        const question = round.data[s.q];
+        let html = `<div class="round-title">${round.title}</div><p>${question.q}</p>`;
+        question.opts.forEach((opt, i) => {
+            html += `<button class="btn-option" onclick="checkAnswer(${id}, ${i})">${opt}</button>`;
+        });
+        document.getElementById(`content-${id}`).innerHTML = html;
     }
-}
 
     function checkAnswer(id, choice) {
         if (choice === rounds[state[id].r].data[state[id].q].correct) state[id].s++;
         state[id].q++;
         if (state[id].q >= 7) { state[id].r++; state[id].q = 0; }
         renderQuestion(id);
+    }
+
+    function checkBothFinished() {
+        if (state[1].r >= rounds.length && state[2].r >= rounds.length) {
+            const container = document.querySelector('.container');
+            container.insertAdjacentHTML('afterend', `
+                <div style="text-align:center; margin-top:30px; padding:20px; background:#fff; border-radius:20px;">
+                    <h2 style="color:#d63031;">🌟 Спільна перемога! 🌟</h2>
+                    <p style="font-size: 1.2rem;">Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
+                </div>
+            `);
+        }
     }
 </script>
 </body>
