@@ -3,74 +3,282 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Марафон Дружби 2026</title>
+    <title>Марафон Дружби · 8-й загін</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
-        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1000px; margin: auto; }
-        .team-box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .btn-option { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #6c5ce7; border-radius: 10px; background: white; cursor: pointer; font-weight: bold; }
-        .btn-option:hover { background: #e1defb; }
-        .btn-start { background: #6c5ce7; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; cursor: pointer; }
-        .round-title { color: #d63031; font-weight: bold; margin-bottom: 15px; font-size: 1.2rem; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f79d1e, #d35400);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .main-title {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            border-radius: 80px 20px 80px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 4px solid #fdcb6e;
+            max-width: 700px;
+            width: 100%;
+        }
+        .main-title h1 {
+            font-size: 2.2rem;
+            color: #2d1b0e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .main-title .sub {
+            color: #6b3a0a;
+            font-weight: 700;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .team-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px 20px;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 5px solid #fdcb6e;
+            transition: transform 0.2s;
+        }
+        .team-box:hover {
+            transform: translateY(-5px);
+        }
+        .team-box h3 {
+            font-size: 1.8rem;
+            color: #2d1b0e;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 3px dashed #fdcb6e;
+            padding-bottom: 10px;
+        }
+        .round-title {
+            color: #e17055;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 15px 0 10px;
+            background: #fff0e0;
+            padding: 8px 15px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3436;
+            margin: 15px 0 12px;
+            min-height: 50px;
+        }
+        .btn-option {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 3px solid #fdcb6e;
+            border-radius: 50px;
+            background: white;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #2d1b0e;
+            transition: 0.15s;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .btn-option:hover {
+            background: #ffeaa7;
+            transform: scale(1.02);
+        }
+        .btn-option:active {
+            transform: scale(0.97);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff9ff3, #f368e0);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 7px 0 #8f2d7a;
+            transition: 0.05s linear;
+            letter-spacing: 1px;
+        }
+        .btn-start:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #8f2d7a;
+        }
+        .finish-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .finish-box h3 {
+            color: #e17055;
+            font-size: 2rem;
+        }
+        .finish-box .score {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #2d1b0e;
+            background: #ffeaa7;
+            padding: 5px 25px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+        .finish-box .message {
+            font-size: 1.2rem;
+            color: #2d3436;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            border: 2px solid #fdcb6e;
+            font-style: italic;
+        }
+        .final-banner {
+            margin-top: 40px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 80px 20px 80px 20px;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            border: 5px solid #fdcb6e;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .final-banner h2 {
+            color: #e17055;
+            font-size: 2.2rem;
+        }
+        .final-banner p {
+            font-size: 1.2rem;
+            color: #2d1b0e;
+            margin-top: 10px;
+        }
+        .footer {
+            margin-top: 30px;
+            color: white;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 700px) {
+            .container { grid-template-columns: 1fr; }
+            .main-title h1 { font-size: 1.6rem; }
+        }
     </style>
 </head>
 <body>
 
-<h1 style="text-align:center">🤝 Марафон Доброти</h1>
-
-<div class="container">
-    <div class="team-box" id="box-1"><h3>Команда 1</h3><div id="content-1"><button class="btn-start" onclick="startQuest(1)">Розпочати гру</button></div></div>
-    <div class="team-box" id="box-2"><h3>Команда 2</h3><div id="content-2"><button class="btn-start" onclick="startQuest(2)">Розпочати гру</button></div></div>
+<div class="main-title">
+    <h1>🤝 Марафон Дружби</h1>
+    <div class="sub">8-й загін · День дружби 2026</div>
 </div>
 
+<div class="container" id="teamsContainer">
+    <div class="team-box" id="box-1">
+        <h3>🌟 Команда 1</h3>
+        <div id="content-1">
+            <button class="btn-start" onclick="startQuest(1)">Розпочати гру</button>
+        </div>
+    </div>
+    <div class="team-box" id="box-2">
+        <h3>🌟 Команда 2</h3>
+        <div id="content-2">
+            <button class="btn-start" onclick="startQuest(2)">Розпочати гру</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">створила Олеся Олександрівна</div>
+
 <script>
+    // ========== ПИТАННЯ ДЛЯ МАРАФОНУ (3 раунди по 7 запитань) ==========
     const rounds = [
-        { title: "Раунд 1: Що таке дружба?", data: [
-            {q: "Друг ніколи не залишить у...", opts: ["біді", "магазині", "дома"], correct: 0},
-            {q: "Дружба починається з...", opts: ["бійки", "усмішки", "крику"], correct: 1},
-            {q: "Справжній друг завжди каже...", opts: ["неправду", "байки", "правду"], correct: 2},
-            {q: "Як називається той, хто завжди підтримає?", opts: ["ворог", "друг", "сусід"], correct: 1},
-            {q: "Чи діляться друзі іграшками?", opts: ["ніколи", "тільки своїми", "так"], correct: 2},
-            {q: "Чи важливо довіряти друзям?", opts: ["ні", "так", "не знаю"], correct: 1},
-            {q: "Дружба — це?", opts: ["багатство", "подарунок", "робота"], correct: 1}
-        ]},
-        { title: "Раунд 2: Добро та Повага", data: [
-            {q: "Що кажуть при зустрічі?", opts: ["бувай", "привіт", "ти хто"], correct: 1},
-            {q: "Потрібно поважати старших?", opts: ["ні", "інколи", "так"], correct: 2},
-            {q: "Що робить людину щасливішою?", opts: ["дякую", "сварка", "жадібність"], correct: 0},
-            {q: "Як називається добрий вчинок?", opts: ["зло", "добро", "байдужість"], correct: 1},
-            {q: "Чи можна ображати менших?", opts: ["так", "ні", "інколи"], correct: 1},
-            {q: "Як реагувати на допомогу?", opts: ["ігнорувати", "кричати", "дякувати"], correct: 2},
-            {q: "Чи важливо бути ввічливим?", opts: ["так", "ні", "не знаю"], correct: 0}
-        ]},
-        { title: "Раунд 3: Секрети згуртованості", data: [
-            {q: "Чи важливо вміти слухати?", opts: ["ні", "так", "не знаю"], correct: 1},
-            {q: "Який колір у дружби?", opts: ["чорний", "сірий", "жовтий"], correct: 2},
-            {q: "Що робити, якщо винен?", opts: ["втекти", "сваритися", "вибачитися"], correct: 2},
-            {q: "Команда — це...", opts: ["один", "багато", "спільна дія"], correct: 2},
-            {q: "Друг — це...", opts: ["подарунок", "тягар", "ворог"], correct: 0},
-            {q: "Чи потрібно підтримувати друзів?", opts: ["ні", "так", "рідко"], correct: 1},
-            {q: "Що робить людей друзями?", opts: ["довіра", "гроші", "сила"], correct: 0}
-        ]}
+        {
+            title: "Раунд 1: Що таке дружба?",
+            data: [
+                { q: "Друг ніколи не залишить у…", opts: ["біді", "магазині", "дома"], correct: 0 },
+                { q: "Дружба починається з…", opts: ["бійки", "усмішки", "крику"], correct: 1 },
+                { q: "Справжній друг завжди каже…", opts: ["неправду", "байки", "правду"], correct: 2 },
+                { q: "Як називається той, хто завжди підтримає?", opts: ["ворог", "друг", "сусід"], correct: 1 },
+                { q: "Чи діляться друзі іграшками?", opts: ["ніколи", "тільки своїми", "так"], correct: 2 },
+                { q: "Чи важливо довіряти друзям?", opts: ["ні", "так", "не знаю"], correct: 1 },
+                { q: "Дружба — це…", opts: ["багатство", "подарунок", "робота"], correct: 0 }
+            ]
+        },
+        {
+            title: "Раунд 2: Добро та повага",
+            data: [
+                { q: "Що кажуть при зустрічі?", opts: ["бувай", "привіт", "ти хто"], correct: 1 },
+                { q: "Потрібно поважати старших?", opts: ["ні", "інколи", "так"], correct: 2 },
+                { q: "Що робить людину щасливішою?", opts: ["дякую", "сварка", "жадібність"], correct: 0 },
+                { q: "Як називається добрий вчинок?", opts: ["зло", "добро", "байдужість"], correct: 1 },
+                { q: "Чи можна ображати менших?", opts: ["так", "ні", "інколи"], correct: 1 },
+                { q: "Як реагувати на допомогу?", opts: ["ігнорувати", "кричати", "дякувати"], correct: 2 },
+                { q: "Чи важливо бути ввічливим?", opts: ["так", "ні", "не знаю"], correct: 0 }
+            ]
+        },
+        {
+            title: "Раунд 3: Секрети згуртованості",
+            data: [
+                { q: "Чи важливо вміти слухати?", opts: ["ні", "так", "не знаю"], correct: 1 },
+                { q: "Який колір символізує дружбу?", opts: ["чорний", "сірий", "жовтий"], correct: 2 },
+                { q: "Що робити, якщо ти винен?", opts: ["втекти", "сваритися", "вибачитися"], correct: 2 },
+                { q: "Команда — це…", opts: ["один", "багато", "спільна дія"], correct: 2 },
+                { q: "Друг — це…", opts: ["подарунок", "тягар", "ворог"], correct: 0 },
+                { q: "Чи потрібно підтримувати друзів?", opts: ["ні", "так", "рідко"], correct: 1 },
+                { q: "Що робить людей друзями?", opts: ["довіра", "гроші", "сила"], correct: 0 }
+            ]
+        }
     ];
 
-    let state = {1: {r: 0, q: 0, s: 0}, 2: {r: 0, q: 0, s: 0}};
+    // Стан кожної команди: { r: поточний раунд, q: поточне питання, s: сума балів }
+    const state = {
+        1: { r: 0, q: 0, s: 0 },
+        2: { r: 0, q: 0, s: 0 }
+    };
 
-    function startQuest(id) { renderQuestion(id); }
+    function startQuest(id) {
+        renderQuestion(id);
+    }
 
     function renderQuestion(id) {
         const s = state[id];
+        const container = document.getElementById(`content-${id}`);
         
+        // Якщо всі раунди пройдено – показуємо фініш
         if (s.r >= rounds.length) {
-            document.getElementById(`content-${id}`).innerHTML = `
-                <div style="text-align: center;">
-                    <h3>🎉 Вітаємо!</h3>
-                    <p>Ваша команда набрала <b>${s.s} з 21</b> балів.</p>
-                    <p style="margin-top:20px; font-style: italic; color: #6c5ce7;">
-                        Ви показали, що знаєте, як бути справжніми друзями! 
-                        Пам'ятайте: головна перемога — це наша спільна дружба та повага одне до одного. 
+            container.innerHTML = `
+                <div class="finish-box">
+                    <h3>🎉 Молодці!</h3>
+                    <div class="score">${s.s} з 21</div>
+                    <div class="message">
+                        Ви показали, що знаєте, як бути справжніми друзями!<br>
+                        Головна перемога — це наша спільна дружба та повага.<br>
                         Ми — один великий дружний загін! 🤝
-                    </p>
+                    </div>
                 </div>
             `;
             checkBothFinished();
@@ -79,29 +287,39 @@
 
         const round = rounds[s.r];
         const question = round.data[s.q];
-        let html = `<div class="round-title">${round.title}</div><p>${question.q}</p>`;
+        
+        let html = `
+            <div class="round-title">${round.title}</div>
+            <div class="question-text">${question.q}</div>
+        `;
         question.opts.forEach((opt, i) => {
             html += `<button class="btn-option" onclick="checkAnswer(${id}, ${i})">${opt}</button>`;
         });
-        document.getElementById(`content-${id}`).innerHTML = html;
+        container.innerHTML = html;
     }
 
     function checkAnswer(id, choice) {
-        if (choice === rounds[state[id].r].data[state[id].q].correct) state[id].s++;
-        state[id].q++;
-        if (state[id].q >= 7) { state[id].r++; state[id].q = 0; }
+        const s = state[id];
+        const round = rounds[s.r];
+        const question = round.data[s.q];
+        if (choice === question.correct) s.s++;
+        s.q++;
+        if (s.q >= 7) { s.r++; s.q = 0; }
         renderQuestion(id);
     }
 
     function checkBothFinished() {
         if (state[1].r >= rounds.length && state[2].r >= rounds.length) {
-            const container = document.querySelector('.container');
-            container.insertAdjacentHTML('afterend', `
-                <div style="text-align:center; margin-top:30px; padding:20px; background:#fff; border-radius:20px;">
-                    <h2 style="color:#d63031;">🌟 Спільна перемога! 🌟</h2>
-                    <p style="font-size: 1.2rem;">Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
-                </div>
-            `);
+            const container = document.getElementById('teamsContainer');
+            // Вставляємо спільний банер після контейнера
+            const banner = document.createElement('div');
+            banner.className = 'final-banner';
+            banner.innerHTML = `
+                <h2>🌟 Спільна перемога! 🌟</h2>
+                <p>Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
+                <p style="margin-top:15px; font-size:1.5rem;">🤗❤️🤗</p>
+            `;
+            container.parentNode.insertBefore(banner, container.nextSibling);
         }
     }
 </script>
