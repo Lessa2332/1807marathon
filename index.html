@@ -17,17 +17,17 @@
         }
         .main-title {
             text-align: center;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 18px 30px;
             border-radius: 80px 20px 80px 20px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.2);
             border: 4px solid #fdcb6e;
-            max-width: 700px;
+            max-width: 750px;
             width: 100%;
         }
         .main-title h1 {
-            font-size: 2.2rem;
+            font-size: 2rem;
             color: #2d1b0e;
             display: flex;
             align-items: center;
@@ -55,28 +55,39 @@
             background: rgba(255, 255, 255, 0.95);
             padding: 25px 20px;
             border-radius: 60px 20px 60px 20px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
             border: 5px solid #fdcb6e;
-            transition: transform 0.2s;
-        }
-        .team-box:hover {
-            transform: translateY(-5px);
+            transition: 0.2s;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
         }
         .team-box h3 {
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             color: #2d1b0e;
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             border-bottom: 3px dashed #fdcb6e;
-            padding-bottom: 10px;
+            padding-bottom: 8px;
+        }
+        .round-badge {
+            background: #e17055;
+            color: white;
+            font-weight: 800;
+            padding: 4px 15px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            align-self: flex-start;
         }
         .round-title {
             color: #e17055;
             font-weight: 800;
-            font-size: 1.2rem;
-            margin: 15px 0 10px;
+            font-size: 1.1rem;
+            margin: 8px 0 10px;
             background: #fff0e0;
-            padding: 8px 15px;
+            padding: 6px 15px;
             border-radius: 40px;
             display: inline-block;
         }
@@ -84,14 +95,15 @@
             font-size: 1.2rem;
             font-weight: 600;
             color: #2d3436;
-            margin: 15px 0 12px;
-            min-height: 50px;
+            margin: 12px 0 15px;
+            min-height: 55px;
+            line-height: 1.3;
         }
         .btn-option {
             display: block;
             width: 100%;
-            padding: 14px;
-            margin: 8px 0;
+            padding: 13px 16px;
+            margin: 6px 0;
             border: 3px solid #fdcb6e;
             border-radius: 50px;
             background: white;
@@ -99,7 +111,7 @@
             font-weight: 700;
             font-size: 1rem;
             color: #2d1b0e;
-            transition: 0.15s;
+            transition: 0.12s;
             text-align: left;
             padding-left: 20px;
         }
@@ -110,59 +122,69 @@
         .btn-option:active {
             transform: scale(0.97);
         }
-        .btn-start {
+        .btn-start, .btn-next {
             background: linear-gradient(135deg, #ff9ff3, #f368e0);
             color: white;
             border: none;
-            padding: 18px;
+            padding: 16px;
             width: 100%;
             border-radius: 60px;
             font-weight: 800;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             cursor: pointer;
-            box-shadow: 0 7px 0 #8f2d7a;
+            box-shadow: 0 6px 0 #8f2d7a;
             transition: 0.05s linear;
             letter-spacing: 1px;
+            margin-top: auto;
         }
-        .btn-start:active {
+        .btn-start:active, .btn-next:active {
             transform: translateY(5px);
-            box-shadow: 0 2px 0 #8f2d7a;
+            box-shadow: 0 1px 0 #8f2d7a;
         }
-        .finish-box {
+        .summary-box {
             text-align: center;
             padding: 10px 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
-        .finish-box h3 {
+        .summary-box h4 {
+            font-size: 1.4rem;
             color: #e17055;
-            font-size: 2rem;
         }
-        .finish-box .score {
-            font-size: 1.8rem;
+        .summary-box .score-round {
+            font-size: 2.2rem;
             font-weight: 900;
-            color: #2d1b0e;
+            color: #d35400;
             background: #ffeaa7;
-            padding: 5px 25px;
+            padding: 5px 20px;
             border-radius: 60px;
             display: inline-block;
-            margin: 15px 0;
+            margin: 10px auto;
         }
-        .finish-box .message {
-            font-size: 1.2rem;
+        .summary-box .score-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2d1b0e;
+            margin: 8px 0;
+        }
+        .summary-box .message {
+            font-size: 1.1rem;
             color: #2d3436;
             background: #f8f9fa;
-            padding: 20px;
+            padding: 15px;
             border-radius: 30px;
-            margin-top: 15px;
+            margin: 12px 0;
             border: 2px solid #fdcb6e;
-            font-style: italic;
         }
         .final-banner {
-            margin-top: 40px;
+            margin-top: 35px;
             padding: 25px 20px;
             background: rgba(255, 255, 255, 0.95);
             border-radius: 80px 20px 80px 20px;
             text-align: center;
-            max-width: 700px;
+            max-width: 750px;
             width: 100%;
             border: 5px solid #fdcb6e;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
@@ -177,15 +199,16 @@
             margin-top: 10px;
         }
         .footer {
-            margin-top: 30px;
+            margin-top: 25px;
             color: white;
             font-weight: 500;
             text-shadow: 0 2px 4px rgba(0,0,0,0.3);
             font-size: 0.9rem;
+            opacity: 0.9;
         }
-        @media (max-width: 700px) {
+        @media (max-width: 750px) {
             .container { grid-template-columns: 1fr; }
-            .main-title h1 { font-size: 1.6rem; }
+            .main-title h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -214,110 +237,218 @@
 <div class="footer">створила Олеся Олександрівна</div>
 
 <script>
-    // ========== ПИТАННЯ ДЛЯ МАРАФОНУ (3 раунди по 7 запитань) ==========
-    const rounds = [
-        {
-            title: "Раунд 1: Що таке дружба?",
-            data: [
-                { q: "Друг ніколи не залишить у…", opts: ["біді", "магазині", "дома"], correct: 0 },
-                { q: "Дружба починається з…", opts: ["бійки", "усмішки", "крику"], correct: 1 },
-                { q: "Справжній друг завжди каже…", opts: ["неправду", "байки", "правду"], correct: 2 },
-                { q: "Як називається той, хто завжди підтримає?", opts: ["ворог", "друг", "сусід"], correct: 1 },
-                { q: "Чи діляться друзі іграшками?", opts: ["ніколи", "тільки своїми", "так"], correct: 2 },
-                { q: "Чи важливо довіряти друзям?", opts: ["ні", "так", "не знаю"], correct: 1 },
-                { q: "Дружба — це…", opts: ["багатство", "подарунок", "робота"], correct: 0 }
-            ]
-        },
-        {
-            title: "Раунд 2: Добро та повага",
-            data: [
-                { q: "Що кажуть при зустрічі?", opts: ["бувай", "привіт", "ти хто"], correct: 1 },
-                { q: "Потрібно поважати старших?", opts: ["ні", "інколи", "так"], correct: 2 },
-                { q: "Що робить людину щасливішою?", opts: ["дякую", "сварка", "жадібність"], correct: 0 },
-                { q: "Як називається добрий вчинок?", opts: ["зло", "добро", "байдужість"], correct: 1 },
-                { q: "Чи можна ображати менших?", opts: ["так", "ні", "інколи"], correct: 1 },
-                { q: "Як реагувати на допомогу?", opts: ["ігнорувати", "кричати", "дякувати"], correct: 2 },
-                { q: "Чи важливо бути ввічливим?", opts: ["так", "ні", "не знаю"], correct: 0 }
-            ]
-        },
-        {
-            title: "Раунд 3: Секрети згуртованості",
-            data: [
-                { q: "Чи важливо вміти слухати?", opts: ["ні", "так", "не знаю"], correct: 1 },
-                { q: "Який колір символізує дружбу?", opts: ["чорний", "сірий", "жовтий"], correct: 2 },
-                { q: "Що робити, якщо ти винен?", opts: ["втекти", "сваритися", "вибачитися"], correct: 2 },
-                { q: "Команда — це…", opts: ["один", "багато", "спільна дія"], correct: 2 },
-                { q: "Друг — це…", opts: ["подарунок", "тягар", "ворог"], correct: 0 },
-                { q: "Чи потрібно підтримувати друзів?", opts: ["ні", "так", "рідко"], correct: 1 },
-                { q: "Що робить людей друзями?", opts: ["довіра", "гроші", "сила"], correct: 0 }
-            ]
-        }
+    // ====================================================
+    //  УНІКАЛЬНІ ПИТАННЯ ДЛЯ КОЖНОЇ КОМАНДИ (по 3 раунди)
+    // ====================================================
+
+    // ----- ПИТАННЯ ДЛЯ КОМАНДИ 1 (21 питання) -----
+    const questionsTeam1 = [
+        // Раунд 1
+        [
+            { q: "Що найцінніше в справжній дружбі?", opts: ["Гроші", "Довіра", "Іграшки"], correct: 1 },
+            { q: "Як найкраще привітати друга?", opts: ["Мовчки", "Усміхнутися", "Відвернутися"], correct: 1 },
+            { q: "Якщо друг потрапив у біду, що робити?", opts: ["Пройди повз", "Допомогти", "Розказати всім"], correct: 1 },
+            { q: "Чи можна ображати свого друга?", opts: ["Так", "Інколи", "Ні"], correct: 2 },
+            { q: "Дружба — це справжній…", opts: ["Скарб", "Тягар", "Змагання"], correct: 0 },
+            { q: "Який колір найбільше символізує дружбу?", opts: ["Чорний", "Сірий", "Сонячний (жовтий)"], correct: 2 },
+            { q: "Що найприємніше дарувати друзям?", opts: ["Сміття", "Сварку", "Увагу та подарунки"], correct: 2 }
+        ],
+        // Раунд 2
+        [
+            { q: "Як назвати дружню команду?", opts: ["Одиночки", "Разом — сила", "Сусіди"], correct: 1 },
+            { q: "Хто такий лідер у команді?", opts: ["Той, хто кричить", "Той, хто веде за собою", "Той, хто сидить"], correct: 1 },
+            { q: "Чи важливо ділитися з друзями?", opts: ["Ні", "Тільки непотрібним", "Так, звісно"], correct: 2 },
+            { q: "Що таке повага до друга?", opts: ["Слухати його", "Сміятися над ним", "Ігнорувати"], correct: 0 },
+            { q: "Як заспокоїти засмученого друга?", opts: ["Покинути його", "Обійняти та підтримати", "Посваритися"], correct: 1 },
+            { q: "Чи завжди потрібно казати друзям правду?", opts: ["Ні", "Інколи", "Так"], correct: 2 },
+            { q: "Що робить наш загін найсильнішим?", opts: ["Єдність", "Суперечки", "Тиша"], correct: 0 }
+        ],
+        // Раунд 3
+        [
+            { q: "Як підняти настрій усій команді?", opts: ["Жартом", "Образами", "Мовчанням"], correct: 0 },
+            { q: "Що таке співчуття до друга?", opts: ["Байдужість", "Розуміння його почуттів", "Злість"], correct: 1 },
+            { q: "Чи можна сміятися з помилок друга?", opts: ["Так, голосно", "Ні, краще допомогти", "Інколи"], correct: 1 },
+            { q: "Як допомогти новачку в загоні?", opts: ["Ігнорувати", "Познайомити та залучити", "Дражнити"], correct: 1 },
+            { q: "Що означає фраза «Ми разом»?", opts: ["Ми поруч", "Ми підтримуємо одне одного", "Обидва варіанти"], correct: 2 },
+            { q: "Яке головне правило 8-го загону?", opts: ["Перемагати будь-що", "Бути дружними та чесними", "Мовчати"], correct: 1 },
+            { q: "Яке побажання ти скажеш другу?", opts: ["Будь багатим", "Будь щасливим", "Будь сильнішим"], correct: 1 }
+        ]
     ];
 
-    // Стан кожної команди: { r: поточний раунд, q: поточне питання, s: сума балів }
+    // ----- ПИТАННЯ ДЛЯ КОМАНДИ 2 (21 питання, зовсім інші) -----
+    const questionsTeam2 = [
+        // Раунд 1
+        [
+            { q: "З чого починається справжня дружба?", opts: ["З бійки", "З усмішки та знайомства", "З мовчання"], correct: 1 },
+            { q: "Як правильно вибачитися перед другом?", opts: ["Мовчки", "Сказати «Вибач» і зробити висновки", "Утекти"], correct: 1 },
+            { q: "Чи потрібно захищати друзів?", opts: ["Ні", "Так, якщо вони праві", "Тільки себе"], correct: 1 },
+            { q: "Що таке зрада для друга?", opts: ["Відвертість", "Підступний вчинок", "Допомога"], correct: 1 },
+            { q: "Справжній друг — це твоя…", opts: ["Перешкода", "Опора", "Тінь"], correct: 1 },
+            { q: "Який настрій панує в дружній компанії?", opts: ["Сумний", "Веселий та радісний", "Нудний"], correct: 1 },
+            { q: "Що робить людей справжніми друзями?", opts: ["Спільні інтереси", "Гроші", "Сила"], correct: 0 }
+        ],
+        // Раунд 2
+        [
+            { q: "Як об'єднати команду для перемоги?", opts: ["Посварити всіх", "Знайти спільну мету", "Розділити"], correct: 1 },
+            { q: "Хто такий найнадійніший друг?", opts: ["Той, хто завжди поруч", "Той, хто дарує подарунки", "Той, хто мовчить"], correct: 0 },
+            { q: "Чи важливо вміти слухати друга?", opts: ["Ні", "Так, це дуже важливо", "Інколи"], correct: 1 },
+            { q: "Що таке взаємодопомога?", opts: ["Допомагати тільки собі", "Допомагати одне одному", "Чекати допомоги"], correct: 1 },
+            { q: "Як зустрічати гостей у команді?", opts: ["З агресією", "З посмішкою та гостинністю", "Байдуже"], correct: 1 },
+            { q: "Чи потрібно виконувати обіцянки, дані друзям?", opts: ["Ні", "Так, обов'язково", "Коли хочеться"], correct: 1 },
+            { q: "Що робить загін по-справжньому дружнім?", opts: ["Суперечки", "Спільні справи та підтримка", "Мовчання"], correct: 1 }
+        ],
+        // Раунд 3
+        [
+            { q: "Як найкраще подякувати другу за допомогу?", opts: ["Сказати «Дякую» від щирого серця", "Промовчати", "Відмахнутися"], correct: 0 },
+            { q: "Що таке турбота про друга?", opts: ["Піклуватися про нього", "Критикувати", "Забути"], correct: 0 },
+            { q: "Чи можна жартувати над другом при всіх?", opts: ["Так, голосно", "Тільки якщо жарт не ображає", "Ніколи"], correct: 1 },
+            { q: "Як залучити нову дитину до спільної гри?", opts: ["Покликати та пояснити правила", "Не звертати уваги", "Сміятися"], correct: 0 },
+            { q: "Що означає «плече друга»?", opts: ["Біль", "Підтримка в скрутну хвилину", "Штовханина"], correct: 1 },
+            { q: "Яке головне правило в житті?", opts: ["Бути жадібним", "Бути добрим і ввічливим", "Змагатися з усіма"], correct: 1 },
+            { q: "Яке найкраще побажання для всього загону?", opts: ["Перемоги", "Дружби та щастя", "Багатства"], correct: 1 }
+        ]
+    ];
+
+    // ====================================================
+    //  СТАН ГРИ
+    // ====================================================
+    // state[1] = { round: 0, q: 0, totalScore: 0, roundScore: 0 }
+    // round: 0,1,2  (3 раунди)
+    // q: 0-6 (7 питань), коли q === 7 — показуємо підсумок раунду
     const state = {
-        1: { r: 0, q: 0, s: 0 },
-        2: { r: 0, q: 0, s: 0 }
+        1: { round: 0, q: 0, totalScore: 0, roundScore: 0 },
+        2: { round: 0, q: 0, totalScore: 0, roundScore: 0 }
     };
 
-    function startQuest(id) {
-        renderQuestion(id);
+    // Функція отримання списку питань для команди
+    function getTeamQuestions(id) {
+        return id === 1 ? questionsTeam1 : questionsTeam2;
     }
 
+    // Головна функція відображення
     function renderQuestion(id) {
         const s = state[id];
         const container = document.getElementById(`content-${id}`);
-        
-        // Якщо всі раунди пройдено – показуємо фініш
-        if (s.r >= rounds.length) {
+        const teamQuestions = getTeamQuestions(id);
+
+        // Якщо всі 3 раунди завершено (round === 3)
+        if (s.round >= 3) {
             container.innerHTML = `
-                <div class="finish-box">
-                    <h3>🎉 Молодці!</h3>
-                    <div class="score">${s.s} з 21</div>
+                <div class="summary-box">
+                    <h4>🏁 Марафон завершено!</h4>
+                    <div class="score-total">Загальний результат:</div>
+                    <div class="score-round">${s.totalScore} з 21</div>
                     <div class="message">
-                        Ви показали, що знаєте, як бути справжніми друзями!<br>
-                        Головна перемога — це наша спільна дружба та повага.<br>
-                        Ми — один великий дружний загін! 🤝
+                        ${s.totalScore >= 18 ? 'Ви — супер-друзі! Так тримати! 🌟' :
+                          s.totalScore >= 12 ? 'Ви справжні друзі! Продовжуйте в тому ж дусі! 🤝' :
+                          'Дружба — це навичка! Тренуйтеся більше, і все вийде! 💪'}
+                    </div>
+                    <div style="margin-top:10px; font-size:0.9rem; color:#636e72;">
+                        💡 Головна перемога — це наша єдність!
                     </div>
                 </div>
             `;
+            // Перевіряємо, чи обидві команди закінчили
             checkBothFinished();
             return;
         }
 
-        const round = rounds[s.r];
-        const question = round.data[s.q];
-        
+        // Якщо поточний раунд завершено (q === 7) — показуємо підсумок
+        if (s.q === 7) {
+            // Додаємо бали за раунд до загальних
+            s.totalScore += s.roundScore;
+            const roundNum = s.round + 1; // 1, 2, 3
+            const isLastRound = s.round === 2;
+            const nextLabel = isLastRound ? "Завершити марафон" : `Почати раунд ${roundNum + 1}`;
+
+            container.innerHTML = `
+                <div class="summary-box">
+                    <h4>✅ Раунд ${roundNum} завершено!</h4>
+                    <div class="score-round">+ ${s.roundScore} балів</div>
+                    <div class="score-total">Загалом: ${s.totalScore + s.roundScore} балів</div>
+                    <div class="message" style="font-size:1rem;">
+                        ${s.roundScore >= 6 ? 'Чудовий результат! Ви справжні друзі! 🌟' :
+                          s.roundScore >= 4 ? 'Добре! Так тримати! 🤗' :
+                          'Не засмучуйтесь, наступний раунд буде кращим! 💪'}
+                    </div>
+                    <button class="btn-next" onclick="startNextRound(${id})">${nextLabel}</button>
+                </div>
+            `;
+            return;
+        }
+
+        // Інакше — показуємо питання
+        const roundData = teamQuestions[s.round];
+        const question = roundData[s.q];
+        const roundNum = s.round + 1;
+
         let html = `
-            <div class="round-title">${round.title}</div>
+            <div class="round-badge">Раунд ${roundNum} (${s.q + 1}/7)</div>
+            <div class="round-title">${roundNum === 1 ? 'Основи дружби' : roundNum === 2 ? 'Командна згуртованість' : 'Секрети підтримки'}</div>
             <div class="question-text">${question.q}</div>
         `;
         question.opts.forEach((opt, i) => {
             html += `<button class="btn-option" onclick="checkAnswer(${id}, ${i})">${opt}</button>`;
         });
+        // Додаємо лічильник балів у цьому раунді
+        html += `<div style="margin-top:12px; font-size:0.9rem; color:#636e72; text-align:right;">Бали в цьому раунді: ${s.roundScore}</div>`;
         container.innerHTML = html;
     }
 
-    function checkAnswer(id, choice) {
-        const s = state[id];
-        const round = rounds[s.r];
-        const question = round.data[s.q];
-        if (choice === question.correct) s.s++;
-        s.q++;
-        if (s.q >= 7) { s.r++; s.q = 0; }
+    // Початок гри (скидаємо стан для команди)
+    function startQuest(id) {
+        state[id] = { round: 0, q: 0, totalScore: 0, roundScore: 0 };
         renderQuestion(id);
     }
 
+    // Перевірка відповіді
+    function checkAnswer(id, choice) {
+        const s = state[id];
+        const teamQuestions = getTeamQuestions(id);
+        const question = teamQuestions[s.round][s.q];
+
+        if (choice === question.correct) {
+            s.roundScore++;
+        }
+        s.q++; // переходимо до наступного питання
+
+        // Якщо це було 7-ме питання, рендеринг покаже підсумок (бо q === 7)
+        renderQuestion(id);
+    }
+
+    // Початок наступного раунду (після підсумку)
+    function startNextRound(id) {
+        const s = state[id];
+        // Додаємо бали за раунд до загальних (якщо ще не додали)
+        // Але ми додаємо їх у підсумку, тому тут просто переходимо
+        // Проте якщо ми додали в підсумку, то roundScore вже додано до totalScore.
+        // Але щоб уникнути подвійного додавання, ми в підсумку додаємо, а тут просто скидаємо.
+        // Переконаємось: у підсумку ми зробили s.totalScore += s.roundScore.
+        // Тут ми просто збільшуємо раунд і скидаємо roundScore.
+        s.round++;
+        s.q = 0;
+        s.roundScore = 0;
+        renderQuestion(id);
+    }
+
+    // Перевірка, чи обидві команди завершили марафон
     function checkBothFinished() {
-        if (state[1].r >= rounds.length && state[2].r >= rounds.length) {
+        if (state[1].round >= 3 && state[2].round >= 3) {
             const container = document.getElementById('teamsContainer');
-            // Вставляємо спільний банер після контейнера
+            // Видаляємо старий банер, якщо він є
+            const oldBanner = document.querySelector('.final-banner');
+            if (oldBanner) oldBanner.remove();
+
             const banner = document.createElement('div');
             banner.className = 'final-banner';
             banner.innerHTML = `
-                <h2>🌟 Спільна перемога! 🌟</h2>
-                <p>Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
-                <p style="margin-top:15px; font-size:1.5rem;">🤗❤️🤗</p>
+                <h2>🌟 Спільна перемога всього загону! 🌟</h2>
+                <p>Обидві команди пройшли марафон! Ви довели, що <strong>дружба — це сила</strong>!</p>
+                <p style="margin-top:15px; font-size:1.8rem;">🤗❤️🤝❤️🤗</p>
+                <p style="margin-top:10px; font-size:1.1rem; color:#e17055;">
+                    Команда 1: ${state[1].totalScore} балів &nbsp;|&nbsp; Команда 2: ${state[2].totalScore} балів
+                </p>
+                <p style="margin-top:10px;">Ви — найкращий 8-й загін! Пишаємося вами! 🎉</p>
             `;
             container.parentNode.insertBefore(banner, container.nextSibling);
         }
