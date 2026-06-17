@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Марафон Дружби 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1000px; margin: auto; }
+        .team-box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-option { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #6c5ce7; border-radius: 10px; background: white; cursor: pointer; font-weight: bold; }
+        .btn-option:hover { background: #e1defb; }
+        .btn-start { background: #6c5ce7; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; cursor: pointer; }
+        .round-title { color: #d63031; font-weight: bold; margin-bottom: 15px; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center">🤝 Марафон Доброти</h1>
+
+<div class="container">
+    <div class="team-box" id="box-1"><h3>Команда 1</h3><div id="content-1"><button class="btn-start" onclick="startQuest(1)">Розпочати гру</button></div></div>
+    <div class="team-box" id="box-2"><h3>Команда 2</h3><div id="content-2"><button class="btn-start" onclick="startQuest(2)">Розпочати гру</button></div></div>
+</div>
+
+<script>
+    const rounds = [
+        { title: "Раунд 1: Що таке дружба?", data: [
+            {q: "Друг ніколи не залишить у...", opts: ["біді", "магазині", "дома"], correct: 0},
+            {q: "Дружба починається з...", opts: ["бійки", "усмішки", "крику"], correct: 1},
+            {q: "Справжній друг завжди каже...", opts: ["неправду", "байки", "правду"], correct: 2},
+            {q: "Як називається той, хто завжди підтримає?", opts: ["ворог", "друг", "сусід"], correct: 1},
+            {q: "Чи діляться друзі іграшками?", opts: ["ніколи", "тільки своїми", "так"], correct: 2},
+            {q: "Чи важливо довіряти друзям?", opts: ["ні", "так", "не знаю"], correct: 1},
+            {q: "Дружба — це?", opts: ["багатство", "подарунок", "робота"], correct: 1}
+        ]},
+        { title: "Раунд 2: Добро та Повага", data: [
+            {q: "Що кажуть при зустрічі?", opts: ["бувай", "привіт", "ти хто"], correct: 1},
+            {q: "Потрібно поважати старших?", opts: ["ні", "інколи", "так"], correct: 2},
+            {q: "Що робить людину щасливішою?", opts: ["дякую", "сварка", "жадібність"], correct: 0},
+            {q: "Як називається добрий вчинок?", opts: ["зло", "добро", "байдужість"], correct: 1},
+            {q: "Чи можна ображати менших?", opts: ["так", "ні", "інколи"], correct: 1},
+            {q: "Як реагувати на допомогу?", opts: ["ігнорувати", "кричати", "дякувати"], correct: 2},
+            {q: "Чи важливо бути ввічливим?", opts: ["так", "ні", "не знаю"], correct: 0}
+        ]},
+        { title: "Раунд 3: Секрети згуртованості", data: [
+            {q: "Чи важливо вміти слухати?", opts: ["ні", "так", "не знаю"], correct: 1},
+            {q: "Який колір у дружби?", opts: ["чорний", "сірий", "жовтий"], correct: 2},
+            {q: "Що робити, якщо винен?", opts: ["втекти", "сваритися", "вибачитися"], correct: 2},
+            {q: "Команда — це...", opts: ["один", "багато", "спільна дія"], correct: 2},
+            {q: "Друг — це...", opts: ["подарунок", "тягар", "ворог"], correct: 0},
+            {q: "Чи потрібно підтримувати друзів?", opts: ["ні", "так", "рідко"], correct: 1},
+            {q: "Що робить людей друзями?", opts: ["довіра", "гроші", "сила"], correct: 0}
+        ]}
+    ];
+
+    let state = {1: {r: 0, q: 0, s: 0}, 2: {r: 0, q: 0, s: 0}};
+
+    function startQuest(id) { renderQuestion(id); }
+
+// Замініть функцію renderQuestion на цей варіант, щоб додати фінал:
+
+function renderQuestion(id) {
+    const s = state[id];
+    
+    // Перевіряємо, чи пройшли всі раунди (3 раунди по 7 питань = 21 питання)
+    if (s.r >= rounds.length) {
+        document.getElementById(`content-${id}`).innerHTML = `
+            <div style="text-align: center;">
+                <h3>🎉 Вітаємо!</h3>
+                <p>Ваша команда набрала <b>${s.s} з 21</b> балів.</p>
+                <p style="margin-top:20px; font-style: italic; color: #6c5ce7;">
+                    Ви показали, що знаєте, як бути справжніми друзями! 
+                    Пам'ятайте: головна перемога — це наша спільна дружба та повага одне до одного. 
+                    Ми — один великий дружний загін! 🤝
+                </p>
+            </div>
+        `;
+        
+        // Перевірка, чи завершили обидві команди, щоб додати заклик до єднання
+        checkBothFinished();
+        return;
+    }
+    // ... решта коду renderQuestion залишається без змін ...
+}
+
+function checkBothFinished() {
+    if (state[1].r >= rounds.length && state[2].r >= rounds.length) {
+        const container = document.querySelector('.container');
+        container.insertAdjacentHTML('afterend', `
+            <div style="text-align:center; margin-top:30px; padding:20px; background:#fff; border-radius:20px;">
+                <h2 style="color:#d63031;">🌟 Спільна перемога! 🌟</h2>
+                <p style="font-size: 1.2rem;">Разом ми — сила! Давайте обіймемося і подякуємо одне одному за гру!</p>
+            </div>
+        `);
+    }
+}
+
+    function checkAnswer(id, choice) {
+        if (choice === rounds[state[id].r].data[state[id].q].correct) state[id].s++;
+        state[id].q++;
+        if (state[id].q >= 7) { state[id].r++; state[id].q = 0; }
+        renderQuestion(id);
+    }
+</script>
+</body>
+</html>
